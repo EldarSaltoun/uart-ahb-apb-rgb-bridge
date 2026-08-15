@@ -1,0 +1,46 @@
+UART-to-AHB/APB RGB Image Bridge - Reference FPGA Bring-Up Result
+=================================================================
+
+Target board : Digilent Nexys A7-100T
+Host link    : 8,000,000 baud, 8-O-1, RTS/CTS
+Image        : 256 x 256 RGB
+
+Phase 1 - Register checker validation
+-------------------------------------
+img_rgf  checker: initial read, 0xA5C3F0, 0x5A3C0F, 0x000000, 0xFFFFFF  PASS
+uart_rgf checker: initial read, 0xA5C3F0, 0x5A3C0F, 0x000000, 0xFFFFFF  PASS
+fifo_rgf checker: initial read, 0xA5C3F0, 0x5A3C0F, 0x000000, 0xFFFFFF  PASS
+
+Phase 2 - UART error register R0C
+----------------------------------
+Initial counters             : phy=0 mac=0 classifier=0
+Read-after-clear counters    : phy=0 mac=0 classifier=0
+Result                       : PASS
+
+Phase 3 - Image burst write
+---------------------------
+Payload messages            : 16,384
+Wire bytes                  : 262,144
+Measured write time         : 0.355 s
+Reported payload throughput : 0.738 MB/s
+IMG_STATUS                  : ready=1, height=256, width=256
+Result                      : PASS
+
+Phase 4 - Image burst readback
+--------------------------------
+Captured bytes              : 262,144 / 262,144
+Measured capture time       : 0.365 s
+Framing errors              : 0 / 16,384
+Word mismatches             : 0 / 16,384
+Result                      : PASS - readback matches the transmitted image
+
+Final UART error counters
+-------------------------
+Counters after image cycle : phy=0 mac=0 classifier=0
+Read-after-clear counters  : phy=0 mac=0 classifier=0
+
+OVERALL RESULT: PASS
+
+This transcript is a sanitized single-run summary derived from the preserved
+board bring-up log. Local machine paths and a duplicate successful run were
+removed for repository presentation.

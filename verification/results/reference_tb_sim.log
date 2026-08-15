@@ -1,0 +1,327 @@
+[TEST INFO] ================================================================
+[TEST INFO] uartBurst_ahbSingle chiptop verification
+[TEST INFO] PROG_W=7 -> image 8x8 (64 pixels, 16 payload frames)
+[TEST INFO] ================================================================
+
+[TEST START] T00_reset_idle
+[TEST INFO] purpose: reset behaviour: UART line idles high, DUT RX flow control asserted
+[TEST INFO] UART_RXD_OUT idles high after reset  (check ok)
+[TEST INFO] UART_CTS asserted (DUT ready to receive)  (check ok)
+[TEST PASS] T00_reset_idle
+
+[TEST START] T01_reset_register_values
+[TEST INFO] purpose: read every register over APB and compare against the documented reset values
+[TEST INFO] img_status reset: REG_READ A2=0x04 addr=0x0000 expecting 0x00000000
+[TEST INFO] img_status reset: 16-byte reply matches: 7b 52 04 00 00 2c 56 00 00 00 2c 56 00 00 00 7d  (check ok)
+[TEST INFO] img_rx_monitor reset: REG_READ A2=0x04 addr=0x0004 expecting 0x00000000
+[TEST INFO] img_rx_monitor reset: 16-byte reply matches: 7b 52 04 00 04 2c 56 00 00 00 2c 56 00 00 00 7d  (check ok)
+[TEST INFO] img_tx_monitor reset: REG_READ A2=0x04 addr=0x0008 expecting 0x00000000
+[TEST INFO] img_tx_monitor reset: 16-byte reply matches: 7b 52 04 00 08 2c 56 00 00 00 2c 56 00 00 00 7d  (check ok)
+[TEST INFO] img_ctrl reset: REG_READ A2=0x04 addr=0x000c expecting 0x00000000
+[TEST INFO] img_ctrl reset: 16-byte reply matches: 7b 52 04 00 0c 2c 56 00 00 00 2c 56 00 00 00 7d  (check ok)
+[TEST INFO] img_checker reset: REG_READ A2=0x04 addr=0x0010 expecting 0x00000000
+[TEST INFO] img_checker reset: 16-byte reply matches: 7b 52 04 00 10 2c 56 00 00 00 2c 56 00 00 00 7d  (check ok)
+[TEST INFO] uart_reg reset (R0C read): REG_READ A2=0x08 addr=0x0000 expecting 0x00000000
+[TEST INFO] uart_reg reset (R0C read): 16-byte reply matches: 7b 52 08 00 00 2c 56 00 00 00 2c 56 00 00 00 7d  (check ok)
+[TEST INFO] uart_config is WO - reads 0: REG_READ A2=0x08 addr=0x0004 expecting 0x00000000
+[TEST INFO] uart_config is WO - reads 0: 16-byte reply matches: 7b 52 08 00 04 2c 56 00 00 00 2c 56 00 00 00 7d  (check ok)
+[TEST INFO] uart_checker reset: REG_READ A2=0x08 addr=0x0008 expecting 0x00000000
+[TEST INFO] uart_checker reset: 16-byte reply matches: 7b 52 08 00 08 2c 56 00 00 00 2c 56 00 00 00 7d  (check ok)
+[TEST INFO] clk_status: fast clock selected: REG_READ A2=0x08 addr=0x000c expecting 0x00000001
+[TEST INFO] clk_status: fast clock selected: 16-byte reply matches: 7b 52 08 00 0c 2c 56 00 00 00 2c 56 00 00 01 7d  (check ok)
+[TEST INFO] reset fifo_rx_r: REG_READ A2=0x0c addr=0x0000 expecting 0x0000034c
+[TEST INFO] reset fifo_rx_r: 16-byte reply matches: 7b 52 0c 00 00 2c 56 00 00 00 2c 56 00 03 4c 7d  (check ok)
+[TEST INFO] reset fifo_rx_g: REG_READ A2=0x0c addr=0x0004 expecting 0x0000034c
+[TEST INFO] reset fifo_rx_g: 16-byte reply matches: 7b 52 0c 00 04 2c 56 00 00 00 2c 56 00 03 4c 7d  (check ok)
+[TEST INFO] reset fifo_rx_b: REG_READ A2=0x0c addr=0x0008 expecting 0x0000034c
+[TEST INFO] reset fifo_rx_b: 16-byte reply matches: 7b 52 0c 00 08 2c 56 00 00 00 2c 56 00 03 4c 7d  (check ok)
+[TEST INFO] reset fifo_tx_r: REG_READ A2=0x0c addr=0x000c expecting 0x0000034c
+[TEST INFO] reset fifo_tx_r: 16-byte reply matches: 7b 52 0c 00 0c 2c 56 00 00 00 2c 56 00 03 4c 7d  (check ok)
+[TEST INFO] reset fifo_tx_g: REG_READ A2=0x0c addr=0x0010 expecting 0x0000034c
+[TEST INFO] reset fifo_tx_g: 16-byte reply matches: 7b 52 0c 00 10 2c 56 00 00 00 2c 56 00 03 4c 7d  (check ok)
+[TEST INFO] reset fifo_tx_b: REG_READ A2=0x0c addr=0x0014 expecting 0x0000034c
+[TEST INFO] reset fifo_tx_b: 16-byte reply matches: 7b 52 0c 00 14 2c 56 00 00 00 2c 56 00 03 4c 7d  (check ok)
+[TEST INFO] fifo_checker reset: REG_READ A2=0x0c addr=0x0018 expecting 0x00000000
+[TEST INFO] fifo_checker reset: 16-byte reply matches: 7b 52 0c 00 18 2c 56 00 00 00 2c 56 00 00 00 7d  (check ok)
+[TEST PASS] T01_reset_register_values
+
+[TEST START] T02_register_write_read
+[TEST INFO] purpose: RW checker registers on all 3 RGFs: min/max/boundary data, back-to-back ops, RO/unmapped/aliased addresses
+[TEST INFO] img_checker max: REG_WRITE A2=0x04 addr=0x0010 data=0xffffffff
+[TEST INFO] img_checker readback (0x00FFFFFF): REG_READ A2=0x04 addr=0x0010 expecting 0x00ffffff
+[TEST INFO] img_checker readback (0x00FFFFFF): 16-byte reply matches: 7b 52 04 00 10 2c 56 00 00 ff 2c 56 00 ff ff 7d  (check ok)
+[TEST INFO] img_checker min: REG_WRITE A2=0x04 addr=0x0010 data=0x00000000
+[TEST INFO] img_checker readback (0): REG_READ A2=0x04 addr=0x0010 expecting 0x00000000
+[TEST INFO] img_checker readback (0): 16-byte reply matches: 7b 52 04 00 10 2c 56 00 00 00 2c 56 00 00 00 7d  (check ok)
+[TEST INFO] uart_checker pattern: REG_WRITE A2=0x08 addr=0x0008 data=0xa5c3f0e1
+[TEST INFO] uart_checker readback: REG_READ A2=0x08 addr=0x0008 expecting 0x00c3f0e1
+[TEST INFO] uart_checker readback: 16-byte reply matches: 7b 52 08 00 08 2c 56 00 00 c3 2c 56 00 f0 e1 7d  (check ok)
+[TEST INFO] fifo_checker pattern: REG_WRITE A2=0x0c addr=0x0018 data=0x12345678
+[TEST INFO] fifo_checker readback: REG_READ A2=0x0c addr=0x0018 expecting 0x00345678
+[TEST INFO] fifo_checker readback: 16-byte reply matches: 7b 52 0c 00 18 2c 56 00 00 34 2c 56 00 56 78 7d  (check ok)
+[TEST INFO] img_checker b2b write 1: REG_WRITE A2=0x04 addr=0x0010 data=0x00111111
+[TEST INFO] img_checker b2b write 2: REG_WRITE A2=0x04 addr=0x0010 data=0x00222222
+[TEST INFO] img_checker b2b read 1: REG_READ A2=0x04 addr=0x0010 expecting 0x00222222
+[TEST INFO] img_checker b2b read 1: 16-byte reply matches: 7b 52 04 00 10 2c 56 00 00 22 2c 56 00 22 22 7d  (check ok)
+[TEST INFO] img_checker b2b read 2: REG_READ A2=0x04 addr=0x0010 expecting 0x00222222
+[TEST INFO] img_checker b2b read 2: 16-byte reply matches: 7b 52 04 00 10 2c 56 00 00 22 2c 56 00 22 22 7d  (check ok)
+[TEST INFO] write attempt to RO img_status: REG_WRITE A2=0x04 addr=0x0000 data=0xdeadbeef
+[TEST INFO] RO img_status unchanged: REG_READ A2=0x04 addr=0x0000 expecting 0x00000000
+[TEST INFO] RO img_status unchanged: 16-byte reply matches: 7b 52 04 00 00 2c 56 00 00 00 2c 56 00 00 00 7d  (check ok)
+[TEST INFO] write to unmapped offset 0x0100: REG_WRITE A2=0x04 addr=0x0100 data=0x55aa55aa
+[TEST INFO] unmapped offset reads 0: REG_READ A2=0x04 addr=0x0100 expecting 0x00000000
+[TEST INFO] unmapped offset reads 0: 16-byte reply matches: 7b 52 04 01 00 2c 56 00 00 00 2c 56 00 00 00 7d  (check ok)
+[TEST INFO] img_checker unaffected by unmapped access: REG_READ A2=0x04 addr=0x0010 expecting 0x00222222
+[TEST INFO] img_checker unaffected by unmapped access: 16-byte reply matches: 7b 52 04 00 10 2c 56 00 00 22 2c 56 00 22 22 7d  (check ok)
+[TEST INFO] unmapped A2=0x10 aliases to img_rgf (as-built BAR default): REG_READ A2=0x10 addr=0x0000 expecting 0x00000000
+[TEST INFO] unmapped A2=0x10 aliases to img_rgf (as-built BAR default): 16-byte reply matches: 7b 52 10 00 00 2c 56 00 00 00 2c 56 00 00 00 7d  (check ok)
+[TEST PASS] T02_register_write_read
+
+[TEST START] T03_read_refusal_no_image
+[TEST INFO] purpose: IMG_READ_REQ while ready_to_read=0 must be refused SILENTLY (no reply), system stays alive
+[TEST INFO] silent refusal of premature image read: no DUT message within 300000 ns (check ok)
+[TEST INFO] aliveness read after refusal: REG_READ A2=0x08 addr=0x0008 expecting 0x00c3f0e1
+[TEST INFO] aliveness read after refusal: 16-byte reply matches: 7b 52 08 00 08 2c 56 00 00 c3 2c 56 00 f0 e1 7d  (check ok)
+[TEST PASS] T03_read_refusal_no_image
+
+[TEST START] T04_image_write
+[TEST INFO] purpose: full image write burst: header + pixel payloads -> SRAM; verify status, monitor, SRAM contents, FIFO health
+[TEST INFO] image write #1: IMG_WRITE_HDR H=W=8, then 16 pixel payloads
+[TEST INFO] img_status: ready_to_read + H/W loaded: REG_READ A2=0x04 addr=0x0000 expecting 0x00041008
+[TEST INFO] img_status: ready_to_read + H/W loaded: 16-byte reply matches: 7b 52 04 00 00 2c 56 00 00 04 2c 56 00 10 08 7d  (check ok)
+[TEST INFO] img_rx_monitor: write_complete set, counters wrapped: REG_READ A2=0x04 addr=0x0004 expecting 0x00010000
+[TEST INFO] img_rx_monitor: write_complete set, counters wrapped: 16-byte reply matches: 7b 52 04 00 04 2c 56 00 00 01 2c 56 00 00 00 7d  (check ok)
+[TEST INFO] img_ctrl pulses all returned low: REG_READ A2=0x04 addr=0x000c expecting 0x00000000
+[TEST INFO] img_ctrl pulses all returned low: 16-byte reply matches: 7b 52 04 00 0c 2c 56 00 00 00 2c 56 00 00 00 7d  (check ok)
+[TEST INFO] image write #1: all 3x16 SRAM words match the reference image (check ok)
+[TEST INFO] post image write fifo_rx_r: REG_READ A2=0x0c addr=0x0000 expecting 0x0000034c
+[TEST INFO] post image write fifo_rx_r: 16-byte reply matches: 7b 52 0c 00 00 2c 56 00 00 00 2c 56 00 03 4c 7d  (check ok)
+[TEST INFO] post image write fifo_rx_g: REG_READ A2=0x0c addr=0x0004 expecting 0x0000034c
+[TEST INFO] post image write fifo_rx_g: 16-byte reply matches: 7b 52 0c 00 04 2c 56 00 00 00 2c 56 00 03 4c 7d  (check ok)
+[TEST INFO] post image write fifo_rx_b: REG_READ A2=0x0c addr=0x0008 expecting 0x0000034c
+[TEST INFO] post image write fifo_rx_b: 16-byte reply matches: 7b 52 0c 00 08 2c 56 00 00 00 2c 56 00 03 4c 7d  (check ok)
+[TEST INFO] post image write fifo_tx_r: REG_READ A2=0x0c addr=0x000c expecting 0x0000034c
+[TEST INFO] post image write fifo_tx_r: 16-byte reply matches: 7b 52 0c 00 0c 2c 56 00 00 00 2c 56 00 03 4c 7d  (check ok)
+[TEST INFO] post image write fifo_tx_g: REG_READ A2=0x0c addr=0x0010 expecting 0x0000034c
+[TEST INFO] post image write fifo_tx_g: 16-byte reply matches: 7b 52 0c 00 10 2c 56 00 00 00 2c 56 00 03 4c 7d  (check ok)
+[TEST INFO] post image write fifo_tx_b: REG_READ A2=0x0c addr=0x0014 expecting 0x0000034c
+[TEST INFO] post image write fifo_tx_b: 16-byte reply matches: 7b 52 0c 00 14 2c 56 00 00 00 2c 56 00 03 4c 7d  (check ok)
+[TEST PASS] T04_image_write
+
+[TEST START] T05_image_read
+[TEST INFO] purpose: full image read burst: every payload reply checked byte-exact against the reference image
+[TEST INFO] image read #1: IMG_READ_REQ H=W=8, expecting 16 payload replies                     
+[TEST INFO] image read #1 payload 0/15: 16-byte reply matches: 7b 7b 2c 7d 00 2c 00 00 ff 00 2c 00 ff 00 00 7d  (check ok)
+[TEST INFO] image read #1 payload 1/15: 16-byte reply matches: 7b ff 00 00 ff 2c 00 00 ff 00 2c 00 ff 00 00 7d  (check ok)
+[TEST INFO] image read #1 payload 2/15: 16-byte reply matches: 7b ff 00 00 01 2c 02 03 ff 00 2c 00 ff 00 00 7d  (check ok)
+[TEST INFO] image read #1 payload 3/15: 16-byte reply matches: 7b ff 00 00 ff 2c 00 00 ff 00 2c 00 ff 00 00 7d  (check ok)
+[TEST INFO] image read #1 payload 4/15: 16-byte reply matches: 7b ff 00 00 ff 2c 00 00 ff 00 2c 00 ff 00 00 7d  (check ok)
+[TEST INFO] image read #1 payload 5/15: 16-byte reply matches: 7b ff 00 00 ff 2c 00 00 ff 00 2c 00 ff 00 00 7d  (check ok)
+[TEST INFO] image read #1 payload 6/15: 16-byte reply matches: 7b 00 ff 00 00 2c ff 00 00 ff 2c 00 aa 55 5a 7d  (check ok)
+[TEST INFO] image read #1 payload 7/15: 16-byte reply matches: 7b 00 ff 00 00 2c ff 00 00 ff 2c 00 00 ff 00 7d  (check ok)
+[TEST INFO] image read #1 payload 8/15: 16-byte reply matches: 7b 00 ff 00 00 2c ff 00 00 ff 2c 00 00 ff 00 7d  (check ok)
+[TEST INFO] image read #1 payload 9/15: 16-byte reply matches: 7b 7d 7b 2c 00 2c ff 00 00 ff 2c 00 00 ff 00 7d  (check ok)
+[TEST INFO] image read #1 payload 10/15: 16-byte reply matches: 7b 00 ff 00 00 2c ff 00 00 ff 2c 00 00 ff 00 7d  (check ok)
+[TEST INFO] image read #1 payload 11/15: 16-byte reply matches: 7b 00 ff 00 10 2c 20 30 00 ff 2c 00 00 ff 00 7d  (check ok)
+[TEST INFO] image read #1 payload 12/15: 16-byte reply matches: 7b 00 00 ff 00 2c 00 ff 00 00 2c ff 00 00 ff 7d  (check ok)
+[TEST INFO] image read #1 payload 13/15: 16-byte reply matches: 7b 00 00 ff 00 2c 00 ff 00 00 2c ff 00 00 ff 7d  (check ok)
+[TEST INFO] image read #1 payload 14/15: 16-byte reply matches: 7b 00 00 ff 00 2c 00 ff 00 00 2c ff 00 00 ff 7d  (check ok)
+[TEST INFO] image read #1 payload 15/15: 16-byte reply matches: 7b 00 00 ff 00 2c 00 ff 00 00 2c ff ff ff ff 7d  (check ok)
+[TEST INFO] img_tx_monitor: read_complete set: REG_READ A2=0x04 addr=0x0008 expecting 0x00010000
+[TEST INFO] img_tx_monitor: read_complete set: 16-byte reply matches: 7b 52 04 00 08 2c 56 00 00 01 2c 56 00 00 00 7d  (check ok)
+[TEST INFO] img_status: image still valid after read: REG_READ A2=0x04 addr=0x0000 expecting 0x00041008
+[TEST INFO] img_status: image still valid after read: 16-byte reply matches: 7b 52 04 00 00 2c 56 00 00 04 2c 56 00 10 08 7d  (check ok)
+[TEST INFO] post image read fifo_rx_r: REG_READ A2=0x0c addr=0x0000 expecting 0x0000034c
+[TEST INFO] post image read fifo_rx_r: 16-byte reply matches: 7b 52 0c 00 00 2c 56 00 00 00 2c 56 00 03 4c 7d  (check ok)
+[TEST INFO] post image read fifo_rx_g: REG_READ A2=0x0c addr=0x0004 expecting 0x0000034c
+[TEST INFO] post image read fifo_rx_g: 16-byte reply matches: 7b 52 0c 00 04 2c 56 00 00 00 2c 56 00 03 4c 7d  (check ok)
+[TEST INFO] post image read fifo_rx_b: REG_READ A2=0x0c addr=0x0008 expecting 0x0000034c
+[TEST INFO] post image read fifo_rx_b: 16-byte reply matches: 7b 52 0c 00 08 2c 56 00 00 00 2c 56 00 03 4c 7d  (check ok)
+[TEST INFO] post image read fifo_tx_r: REG_READ A2=0x0c addr=0x000c expecting 0x0000034c
+[TEST INFO] post image read fifo_tx_r: 16-byte reply matches: 7b 52 0c 00 0c 2c 56 00 00 00 2c 56 00 03 4c 7d  (check ok)
+[TEST INFO] post image read fifo_tx_g: REG_READ A2=0x0c addr=0x0010 expecting 0x0000034c
+[TEST INFO] post image read fifo_tx_g: 16-byte reply matches: 7b 52 0c 00 10 2c 56 00 00 00 2c 56 00 03 4c 7d  (check ok)
+[TEST INFO] post image read fifo_tx_b: REG_READ A2=0x0c addr=0x0014 expecting 0x0000034c
+[TEST INFO] post image read fifo_tx_b: 16-byte reply matches: 7b 52 0c 00 14 2c 56 00 00 00 2c 56 00 03 4c 7d  (check ok)
+[TEST PASS] T05_image_read
+
+[TEST START] T06_error_paths
+[TEST INFO] purpose: all three error sources (phy parity/framing, mac structure, classifier content) -> {E} resend + R0C counters + recovery
+[TEST INFO] phy parity error: injecting error stimulus, wire bytes: 7b 57 08 00 08 2c 56 00 0b ad 2c 56 00 0b ad 7d  [bad parity on byte 2]
+[TEST INFO] (spy) DUT phy_error event #1 @2677109 ns
+[TEST INFO] (spy) DUT flush_rx pulse #1 @2685478 ns
+[TEST INFO] phy parity error -> {E} resend request: 6-byte reply matches: 7b 45 00 00 00 7d  (check ok)
+[TEST INFO] recovery write after parity error: REG_WRITE A2=0x08 addr=0x0008 data=0x00beef11
+[TEST INFO] recovery readback after parity error: REG_READ A2=0x08 addr=0x0008 expecting 0x00beef11
+[TEST INFO] recovery readback after parity error: 16-byte reply matches: 7b 52 08 00 08 2c 56 00 00 be 2c 56 00 ef 11 7d  (check ok)
+[TEST INFO] phy stop-bit framing error: injecting error stimulus, wire bytes: 55  [bad stop on byte 0]
+[TEST INFO] (spy) DUT phy_error event #2 @2745988 ns
+[TEST INFO] (spy) DUT flush_rx pulse #2 @2754357 ns
+[TEST INFO] phy stop-bit framing error -> {E} resend request: 6-byte reply matches: 7b 45 00 00 00 7d  (check ok)
+[TEST INFO] mac frame-structure error: injecting error stimulus, wire bytes: 7b 52 01 02 03 51 
+[TEST INFO] (spy) DUT mac_err event #1 @2767116 ns
+[TEST INFO] (spy) DUT flush_rx pulse #3 @2775485 ns
+[TEST INFO] mac frame-structure error -> {E} resend request: 6-byte reply matches: 7b 45 00 00 00 7d  (check ok)
+[TEST INFO] classifier illegal opcode (6-byte): injecting error stimulus, wire bytes: 7b 51 00 00 00 7d 
+[TEST INFO] (spy) DUT classifier_err event #1 @2788126 ns
+[TEST INFO] (spy) DUT flush_rx pulse #4 @2796496 ns
+[TEST INFO] classifier illegal opcode (6-byte) -> {E} resend request: 6-byte reply matches: 7b 45 00 00 00 7d  (check ok)
+[TEST INFO] reserved 11-byte frame: injecting error stimulus, wire bytes: 7b 57 01 02 03 2c 56 04 05 06 7d 
+[TEST INFO] (spy) DUT classifier_err event #2 @2816006 ns
+[TEST INFO] (spy) DUT flush_rx pulse #5 @2824375 ns
+[TEST INFO] reserved 11-byte frame -> {E} resend request: 6-byte reply matches: 7b 45 00 00 00 7d  (check ok)
+[TEST INFO] pixel payload without burst header: injecting error stimulus, wire bytes: 7b 00 00 00 00 2c 00 00 00 00 2c 00 00 00 00 7d 
+[TEST INFO] (spy) DUT classifier_err event #3 @2850754 ns
+[TEST INFO] (spy) DUT flush_rx pulse #6 @2859123 ns
+[TEST INFO] pixel payload without burst header -> {E} resend request: 6-byte reply matches: 7b 45 00 00 00 7d  (check ok)
+[TEST INFO] uart_reg counters {clsf=3,mac=1,phy=2} (R0C read): REG_READ A2=0x08 addr=0x0000 expecting 0x00030102
+[TEST INFO] uart_reg counters {clsf=3,mac=1,phy=2} (R0C read): 16-byte reply matches: 7b 52 08 00 00 2c 56 00 00 03 2c 56 00 01 02 7d  (check ok)
+[TEST INFO] uart_reg cleared by previous read (R0C): REG_READ A2=0x08 addr=0x0000 expecting 0x00000000
+[TEST INFO] uart_reg cleared by previous read (R0C): 16-byte reply matches: 7b 52 08 00 00 2c 56 00 00 00 2c 56 00 00 00 7d  (check ok)
+[TEST PASS] T06_error_paths
+
+[TEST START] T07_image_overwrite_with_midburst_error
+[TEST INFO] purpose: second image session (inverted data), illegal frame mid-burst -> {E} + resend, burst resumes seamlessly
+[TEST INFO] image write #2 (inverted): IMG_WRITE_HDR H=W=8, then 16 pixel payloads (illegal frame injected before payload 7)
+[TEST INFO] image write #2 (inverted) mid-burst illegal 6-byte frame: injecting error stimulus, wire bytes: 7b 52 04 00 00 7d 
+[TEST INFO] (spy) DUT classifier_err event #4 @3112703 ns
+[TEST INFO] (spy) DUT flush_rx pulse #7 @3121073 ns
+[TEST INFO] image write #2 (inverted) mid-burst illegal 6-byte frame -> {E} resend request: 6-byte reply matches: 7b 45 00 00 00 7d  (check ok)
+[TEST INFO] img_status: ready again after overwrite: REG_READ A2=0x04 addr=0x0000 expecting 0x00041008
+[TEST INFO] img_status: ready again after overwrite: 16-byte reply matches: 7b 52 04 00 00 2c 56 00 00 04 2c 56 00 10 08 7d  (check ok)
+[TEST INFO] img_rx_monitor: write_complete for session 2: REG_READ A2=0x04 addr=0x0004 expecting 0x00010000
+[TEST INFO] img_rx_monitor: write_complete for session 2: 16-byte reply matches: 7b 52 04 00 04 2c 56 00 00 01 2c 56 00 00 00 7d  (check ok)
+[TEST INFO] image overwrite (inverted): all 3x16 SRAM words match the reference image (check ok)
+[TEST INFO] uart_reg: exactly one classifier error from the mid-burst inject: REG_READ A2=0x08 addr=0x0000 expecting 0x00010000
+[TEST INFO] uart_reg: exactly one classifier error from the mid-burst inject: 16-byte reply matches: 7b 52 08 00 00 2c 56 00 00 01 2c 56 00 00 00 7d  (check ok)
+[TEST INFO] uart_reg cleared again (R0C): REG_READ A2=0x08 addr=0x0000 expecting 0x00000000
+[TEST INFO] uart_reg cleared again (R0C): 16-byte reply matches: 7b 52 08 00 00 2c 56 00 00 00 2c 56 00 00 00 7d  (check ok)
+[TEST INFO] NOTE: the first payload below guards a KNOWN RTL corner case (tx_afifo session-flush race): on a 2nd read session the rd-side flush races the gray-pointer sync of the wr-side flush, empty deasserts for ~5 gclk ticks, and the consumer sends ONE stale FWFT head (previous image word 0). See tb_features.txt.
+[TEST INFO] image read #2 (inverted data): IMG_READ_REQ H=W=8, expecting 16 payload replies                     
+[TEST INFO] image read #2 (inverted data) payload 0/15: 16-byte reply matches: 7b 84 d3 82 ff 2c ff ff 00 ff 2c ff 00 ff ff 7d  (check ok)
+[TEST INFO] image read #2 (inverted data) payload 1/15: 16-byte reply matches: 7b 00 ff ff 00 2c ff ff 00 ff 2c ff 00 ff ff 7d  (check ok)
+[TEST INFO] image read #2 (inverted data) payload 2/15: 16-byte reply matches: 7b 00 ff ff fe 2c fd fc 00 ff 2c ff 00 ff ff 7d  (check ok)
+[TEST INFO] image read #2 (inverted data) payload 3/15: 16-byte reply matches: 7b 00 ff ff 00 2c ff ff 00 ff 2c ff 00 ff ff 7d  (check ok)
+[TEST INFO] image read #2 (inverted data) payload 4/15: 16-byte reply matches: 7b 00 ff ff 00 2c ff ff 00 ff 2c ff 00 ff ff 7d  (check ok)
+[TEST INFO] image read #2 (inverted data) payload 5/15: 16-byte reply matches: 7b 00 ff ff 00 2c ff ff 00 ff 2c ff 00 ff ff 7d  (check ok)
+[TEST INFO] image read #2 (inverted data) payload 6/15: 16-byte reply matches: 7b ff 00 ff ff 2c 00 ff ff 00 2c ff 55 aa a5 7d  (check ok)
+[TEST INFO] image read #2 (inverted data) payload 7/15: 16-byte reply matches: 7b ff 00 ff ff 2c 00 ff ff 00 2c ff ff 00 ff 7d  (check ok)
+[TEST INFO] image read #2 (inverted data) payload 8/15: 16-byte reply matches: 7b ff 00 ff ff 2c 00 ff ff 00 2c ff ff 00 ff 7d  (check ok)
+[TEST INFO] image read #2 (inverted data) payload 9/15: 16-byte reply matches: 7b 82 84 d3 ff 2c 00 ff ff 00 2c ff ff 00 ff 7d  (check ok)
+[TEST INFO] image read #2 (inverted data) payload 10/15: 16-byte reply matches: 7b ff 00 ff ff 2c 00 ff ff 00 2c ff ff 00 ff 7d  (check ok)
+[TEST INFO] image read #2 (inverted data) payload 11/15: 16-byte reply matches: 7b ff 00 ff ef 2c df cf ff 00 2c ff ff 00 ff 7d  (check ok)
+[TEST INFO] image read #2 (inverted data) payload 12/15: 16-byte reply matches: 7b ff ff 00 ff 2c ff 00 ff ff 2c 00 ff ff 00 7d  (check ok)
+[TEST INFO] image read #2 (inverted data) payload 13/15: 16-byte reply matches: 7b ff ff 00 ff 2c ff 00 ff ff 2c 00 ff ff 00 7d  (check ok)
+[TEST INFO] image read #2 (inverted data) payload 14/15: 16-byte reply matches: 7b ff ff 00 ff 2c ff 00 ff ff 2c 00 ff ff 00 7d  (check ok)
+[TEST INFO] image read #2 (inverted data) payload 15/15: 16-byte reply matches: 7b ff ff 00 ff 2c ff 00 ff ff 2c 00 00 00 00 7d  (check ok)
+[TEST PASS] T07_image_overwrite_with_midburst_error
+
+[TEST START] T08_runtime_parity
+[TEST INFO] purpose: uart_config runtime parity: switch to EVEN, run traffic both directions, violate it, switch back to ODD
+[TEST INFO] uart_config <= even parity: REG_WRITE A2=0x08 addr=0x0004 data=0x00000000
+[TEST INFO] PC parity mode switched to EVEN
+[TEST INFO] checker write under EVEN parity: REG_WRITE A2=0x04 addr=0x0010 data=0x00777777
+[TEST INFO] checker readback under EVEN parity: REG_READ A2=0x04 addr=0x0010 expecting 0x00777777
+[TEST INFO] checker readback under EVEN parity: 16-byte reply matches: 7b 52 04 00 10 2c 56 00 00 77 2c 56 00 77 77 7d  (check ok)
+[TEST INFO] parity violation under EVEN mode: injecting error stimulus, wire bytes: 33  [bad parity on byte 0]
+[TEST INFO] (spy) DUT phy_error event #3 @3921865 ns
+[TEST INFO] (spy) DUT flush_rx pulse #8 @3930231 ns
+[TEST INFO] parity violation under EVEN mode -> {E} resend request: 6-byte reply matches: 7b 45 00 00 00 7d  (check ok)
+[TEST INFO] uart_reg: one phy error under EVEN mode (R0C): REG_READ A2=0x08 addr=0x0000 expecting 0x00000001
+[TEST INFO] uart_reg: one phy error under EVEN mode (R0C): 16-byte reply matches: 7b 52 08 00 00 2c 56 00 00 00 2c 56 00 00 01 7d  (check ok)
+[TEST INFO] uart_config <= odd parity (restore): REG_WRITE A2=0x08 addr=0x0004 data=0x00000001
+[TEST INFO] PC parity mode switched back to ODD
+[TEST INFO] checker readback back under ODD parity: REG_READ A2=0x04 addr=0x0010 expecting 0x00777777
+[TEST INFO] checker readback back under ODD parity: 16-byte reply matches: 7b 52 04 00 10 2c 56 00 00 77 2c 56 00 77 77 7d  (check ok)
+[TEST PASS] T08_runtime_parity
+
+[TEST START] T09_txflow_control_pause
+[TEST INFO] purpose: repeat full image read with a PC-RTS# pause mid-stream: DUT must hold at a byte boundary and resume losslessly
+[TEST INFO] image read #3 (with CTS pause): IMG_READ_REQ H=W=8, expecting 16 payload replies (with PC-RTS# pause)
+[TEST INFO] image read #3 (with CTS pause) payload 0/15: 16-byte reply matches: 7b 84 d3 82 ff 2c ff ff 00 ff 2c ff 00 ff ff 7d  (check ok)
+[TEST INFO] image read #3 (with CTS pause) payload 1/15: 16-byte reply matches: 7b 00 ff ff 00 2c ff ff 00 ff 2c ff 00 ff ff 7d  (check ok)
+[TEST INFO] image read #3 (with CTS pause) payload 2/15: 16-byte reply matches: 7b 00 ff ff fe 2c fd fc 00 ff 2c ff 00 ff ff 7d  (check ok)
+[TEST INFO] image read #3 (with CTS pause) payload 3/15: 16-byte reply matches: 7b 00 ff ff 00 2c ff ff 00 ff 2c ff 00 ff ff 7d  (check ok)
+[TEST INFO] CTS pause: deasserting PC RTS# mid burst-read stream
+[TEST INFO] no DUT TX activity while PC RTS# deasserted (flow-control hold)  (check ok)
+[TEST INFO] image read #3 (with CTS pause) payload 4/15: 16-byte reply matches: 7b 00 ff ff 00 2c ff ff 00 ff 2c ff 00 ff ff 7d  (check ok)
+[TEST INFO] image read #3 (with CTS pause) payload 5/15: 16-byte reply matches: 7b 00 ff ff 00 2c ff ff 00 ff 2c ff 00 ff ff 7d  (check ok)
+[TEST INFO] image read #3 (with CTS pause) payload 6/15: 16-byte reply matches: 7b ff 00 ff ff 2c 00 ff ff 00 2c ff 55 aa a5 7d  (check ok)
+[TEST INFO] image read #3 (with CTS pause) payload 7/15: 16-byte reply matches: 7b ff 00 ff ff 2c 00 ff ff 00 2c ff ff 00 ff 7d  (check ok)
+[TEST INFO] image read #3 (with CTS pause) payload 8/15: 16-byte reply matches: 7b ff 00 ff ff 2c 00 ff ff 00 2c ff ff 00 ff 7d  (check ok)
+[TEST INFO] image read #3 (with CTS pause) payload 9/15: 16-byte reply matches: 7b 82 84 d3 ff 2c 00 ff ff 00 2c ff ff 00 ff 7d  (check ok)
+[TEST INFO] image read #3 (with CTS pause) payload 10/15: 16-byte reply matches: 7b ff 00 ff ff 2c 00 ff ff 00 2c ff ff 00 ff 7d  (check ok)
+[TEST INFO] image read #3 (with CTS pause) payload 11/15: 16-byte reply matches: 7b ff 00 ff ef 2c df cf ff 00 2c ff ff 00 ff 7d  (check ok)
+[TEST INFO] image read #3 (with CTS pause) payload 12/15: 16-byte reply matches: 7b ff ff 00 ff 2c ff 00 ff ff 2c 00 ff ff 00 7d  (check ok)
+[TEST INFO] image read #3 (with CTS pause) payload 13/15: 16-byte reply matches: 7b ff ff 00 ff 2c ff 00 ff ff 2c 00 ff ff 00 7d  (check ok)
+[TEST INFO] image read #3 (with CTS pause) payload 14/15: 16-byte reply matches: 7b ff ff 00 ff 2c ff 00 ff ff 2c 00 ff ff 00 7d  (check ok)
+[TEST INFO] image read #3 (with CTS pause) payload 15/15: 16-byte reply matches: 7b ff ff 00 ff 2c ff 00 ff ff 2c 00 00 00 00 7d  (check ok)
+[TEST INFO] img_tx_monitor: read_complete after paused read: REG_READ A2=0x04 addr=0x0008 expecting 0x00010000
+[TEST INFO] img_tx_monitor: read_complete after paused read: 16-byte reply matches: 7b 52 04 00 08 2c 56 00 00 01 2c 56 00 00 00 7d  (check ok)
+[TEST PASS] T09_txflow_control_pause
+
+[TEST START] T10_constrained_random
+[TEST INFO] purpose: constrained-random register traffic vs reference model, with random illegal frames folded in
+[TEST INFO] random op 0: read img_checker: REG_READ A2=0x04 addr=0x0010 expecting 0x00777777
+[TEST INFO] random op 0: read img_checker: 16-byte reply matches: 7b 52 04 00 10 2c 56 00 00 77 2c 56 00 77 77 7d  (check ok)
+[TEST INFO] random op 1: write img_checker: REG_WRITE A2=0x04 addr=0x0010 data=0x5920c9f6
+[TEST INFO] random op 2: read img_checker: REG_READ A2=0x04 addr=0x0010 expecting 0x0020c9f6
+[TEST INFO] random op 2: read img_checker: 16-byte reply matches: 7b 52 04 00 10 2c 56 00 00 20 2c 56 00 c9 f6 7d  (check ok)
+[TEST INFO] random op 3: read img_checker: REG_READ A2=0x04 addr=0x0010 expecting 0x0020c9f6
+[TEST INFO] random op 3: read img_checker: 16-byte reply matches: 7b 52 04 00 10 2c 56 00 00 20 2c 56 00 c9 f6 7d  (check ok)
+[TEST INFO] random op 4: read fifo_checker: REG_READ A2=0x0c addr=0x0018 expecting 0x00345678
+[TEST INFO] random op 4: read fifo_checker: 16-byte reply matches: 7b 52 0c 00 18 2c 56 00 00 34 2c 56 00 56 78 7d  (check ok)
+[TEST INFO] random illegal frame after op 4: injecting error stimulus, wire bytes: 7b 58 56 37 46 7d 
+[TEST INFO] (spy) DUT classifier_err event #5 @4605060 ns
+[TEST INFO] (spy) DUT flush_rx pulse #9 @4613426 ns
+[TEST INFO] random illegal frame after op 4 -> {E} resend request: 6-byte reply matches: 7b 45 00 00 00 7d  (check ok)
+[TEST INFO] random op 5: write img_checker: REG_WRITE A2=0x04 addr=0x0010 data=0x387083f5
+[TEST INFO] random op 6: write uart_checker: REG_WRITE A2=0x08 addr=0x0008 data=0x9cf0a342
+[TEST INFO] random op 7: write img_checker: REG_WRITE A2=0x04 addr=0x0010 data=0x4ad4fff9
+[TEST INFO] random op 8: write img_checker: REG_WRITE A2=0x04 addr=0x0010 data=0x928b62d5
+[TEST INFO] random op 9: write img_checker: REG_WRITE A2=0x04 addr=0x0010 data=0x388a0ab4
+[TEST INFO] random illegal frame after op 9: injecting error stimulus, wire bytes: 7b 58 23 37 00 7d 
+[TEST INFO] (spy) DUT classifier_err event #6 @4741057 ns
+[TEST INFO] (spy) DUT flush_rx pulse #10 @4749426 ns
+[TEST INFO] random illegal frame after op 9 -> {E} resend request: 6-byte reply matches: 7b 45 00 00 00 7d  (check ok)
+[TEST INFO] random op 10: write uart_checker: REG_WRITE A2=0x08 addr=0x0008 data=0x3a08b53b
+[TEST INFO] random op 11: read uart_checker: REG_READ A2=0x08 addr=0x0008 expecting 0x0008b53b
+[TEST INFO] random op 11: read uart_checker: 16-byte reply matches: 7b 52 08 00 08 2c 56 00 00 08 2c 56 00 b5 3b 7d  (check ok)
+[TEST INFO] random op 12: read img_checker: REG_READ A2=0x04 addr=0x0010 expecting 0x008a0ab4
+[TEST INFO] random op 12: read img_checker: 16-byte reply matches: 7b 52 04 00 10 2c 56 00 00 8a 2c 56 00 0a b4 7d  (check ok)
+[TEST INFO] random op 13: read uart_checker: REG_READ A2=0x08 addr=0x0008 expecting 0x0008b53b
+[TEST INFO] random op 13: read uart_checker: 16-byte reply matches: 7b 52 08 00 08 2c 56 00 00 08 2c 56 00 b5 3b 7d  (check ok)
+[TEST INFO] random op 14: write uart_checker: REG_WRITE A2=0x08 addr=0x0008 data=0x0be57673
+[TEST INFO] random illegal frame after op 14: injecting error stimulus, wire bytes: 7b 58 bc 4e b4 7d 
+[TEST INFO] (spy) DUT classifier_err event #7 @4903300 ns
+[TEST INFO] (spy) DUT flush_rx pulse #11 @4911670 ns
+[TEST INFO] random illegal frame after op 14 -> {E} resend request: 6-byte reply matches: 7b 45 00 00 00 7d  (check ok)
+[TEST INFO] random op 15: write img_checker: REG_WRITE A2=0x04 addr=0x0010 data=0xeafef582
+[TEST INFO] uart_reg: classifier count matches random illegal frames (R0C): REG_READ A2=0x08 addr=0x0000 expecting 0x00030000
+[TEST INFO] uart_reg: classifier count matches random illegal frames (R0C): 16-byte reply matches: 7b 52 08 00 00 2c 56 00 00 03 2c 56 00 00 00 7d  (check ok)
+[TEST INFO] uart_reg cleared (R0C): REG_READ A2=0x08 addr=0x0000 expecting 0x00000000
+[TEST INFO] uart_reg cleared (R0C): 16-byte reply matches: 7b 52 08 00 00 2c 56 00 00 00 2c 56 00 00 00 7d  (check ok)
+[TEST PASS] T10_constrained_random
+
+[FINAL SUMMARY] ============================================================
+[FINAL SUMMARY] Tests executed        : 11
+[FINAL SUMMARY] Tests passed          : 11
+[FINAL SUMMARY] Tests failed          : 0
+[FINAL SUMMARY] Total detected errors : 0 (scoreboard 0 + UART line 0)
+[FINAL SUMMARY] Feature / coverage counters:
+[FINAL SUMMARY]   reg writes driven          : 21
+[FINAL SUMMARY]   reg reads checked          : 64
+[FINAL SUMMARY]   image write bursts         : 2
+[FINAL SUMMARY]   image read bursts          : 3
+[FINAL SUMMARY]   payload replies checked    : 48
+[FINAL SUMMARY]   error injections           : 11
+[FINAL SUMMARY]   {E} resend replies checked : 11
+[FINAL SUMMARY]   SRAM words verified        : 96
+[FINAL SUMMARY]   silence (negative) checks  : 1
+[FINAL SUMMARY]   parity-mode switches       : 2
+[FINAL SUMMARY]   PC-RTS# pause windows      : 1
+[FINAL SUMMARY]   random operations          : 16
+[FINAL SUMMARY]   DUT CTS# deasserts seen    : 130
+[FINAL SUMMARY]   PC bytes sent / DUT bytes received back : 1396 / 1858
+[FINAL SUMMARY]   driver waits on DUT CTS#   : 30
+[FINAL SUMMARY] OVERALL RESULT: PASS

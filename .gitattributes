@@ -1,0 +1,14 @@
+* text=auto
+
+*.sv      text eol=lf
+*.xdc     text eol=lf
+*.mem     text eol=lf
+*.py      text eol=lf
+*.md      text eol=lf
+*.txt     text eol=lf
+*.svg     text eol=lf
+*.drawio  text eol=lf
+Makefile  text eol=lf
+
+*.png     binary
+*.xlsx    binary

@@ -1,0 +1,44 @@
+# Verilator and simulator output
+*-sim/
+obj_dir/
+dump.fst
+*.vcd
+*.wlf
+transcript
+tb_sim.log
+
+# Testbench memory files copied to the repository root by `make`
+/tb_red_8x8.mem
+/tb_green_8x8.mem
+/tb_blue_8x8.mem
+
+# Python environments, caches, and generated board-test data
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+/tools/red_hex.mem
+/tools/green_hex.mem
+/tools/blue_hex.mem
+/tools/readback_raw.bin
+/tools/readback_image.png
+/tools/*.log
+
+# FPGA tool output and generated IP/project state
+.Xil/
+*.jou
+*.str
+*.runs/
+*.cache/
+*.gen/
+*.hw/
+*.ip_user_files/
+*.sim/
+*.xpr
+
+# Editor and OS metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*~
